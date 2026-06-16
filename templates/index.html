@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diabetes Risk Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🩺</span>
+      <span class="nav-title">Diabetes Risk Predictor</span>
+    </div>
+    <span class="nav-badge">ML Powered</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Know Your <span class="highlight">Diabetes Risk</span></h1>
+      <p>Enter your medical test results below and our AI model will instantly predict your diabetes risk level with high accuracy.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">99.5%</span><span class="stat-label">Accuracy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-val">1,000+</span><span class="stat-label">Patients Trained</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-val">3</span><span class="stat-label">Risk Classes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FORM -->
+  <main class="container">
+    <div class="card form-card">
+      <div class="card-header">
+        <h2>Enter Patient Details</h2>
+        <p>Fill in all fields with your lab test results</p>
+      </div>
+
+      <form id="predictionForm">
+        <div class="form-grid">
+
+          <!-- HbA1c -->
+          <div class="form-group">
+            <label for="HbA1c">HbA1c <span class="unit">(%)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="HbA1c" name="HbA1c" step="0.1" min="0" max="20" placeholder="e.g. 6.5" required/>
+              <span class="input-icon">🩸</span>
+            </div>
+            <small>Normal: &lt;5.7% | Pre-DM: 5.7–6.4% | DM: ≥6.5%</small>
+          </div>
+
+          <!-- BMI -->
+          <div class="form-group">
+            <label for="BMI">BMI <span class="unit">(kg/m²)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="BMI" name="BMI" step="0.1" min="0" max="70" placeholder="e.g. 28.5" required/>
+              <span class="input-icon">⚖️</span>
+            </div>
+            <small>Normal: 18.5–24.9 | Overweight: 25–29.9 | Obese: ≥30</small>
+          </div>
+
+          <!-- AGE -->
+          <div class="form-group">
+            <label for="AGE">Age <span class="unit">(years)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="AGE" name="AGE" step="1" min="1" max="120" placeholder="e.g. 45" required/>
+              <span class="input-icon">🎂</span>
+            </div>
+            <small>Patient's age in years</small>
+          </div>
+
+          <!-- Chol -->
+          <div class="form-group">
+            <label for="Chol">Cholesterol <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Chol" name="Chol" step="0.1" min="0" max="20" placeholder="e.g. 5.2" required/>
+              <span class="input-icon">💉</span>
+            </div>
+            <small>Total cholesterol level</small>
+          </div>
+
+          <!-- TG -->
+          <div class="form-group">
+            <label for="TG">Triglycerides <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="TG" name="TG" step="0.1" min="0" max="20" placeholder="e.g. 1.7" required/>
+              <span class="input-icon">🧪</span>
+            </div>
+            <small>Blood fat level</small>
+          </div>
+
+          <!-- VLDL -->
+          <div class="form-group">
+            <label for="VLDL">VLDL <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="VLDL" name="VLDL" step="0.1" min="0" max="10" placeholder="e.g. 0.8" required/>
+              <span class="input-icon">🔬</span>
+            </div>
+            <small>Very low-density lipoprotein</small>
+          </div>
+
+          <!-- LDL -->
+          <div class="form-group">
+            <label for="LDL">LDL <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="LDL" name="LDL" step="0.1" min="0" max="15" placeholder="e.g. 3.1" required/>
+              <span class="input-icon">⚗️</span>
+            </div>
+            <small>Bad cholesterol level</small>
+          </div>
+
+          <!-- Cr -->
+          <div class="form-group">
+            <label for="Cr">Creatinine <span class="unit">(µmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Cr" name="Cr" step="0.1" min="0" max="1000" placeholder="e.g. 80" required/>
+              <span class="input-icon">🫁</span>
+            </div>
+            <small>Kidney function marker</small>
+          </div>
+
+          <!-- Urea -->
+          <div class="form-group">
+            <label for="Urea">Urea <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Urea" name="Urea" step="0.1" min="0" max="50" placeholder="e.g. 5.0" required/>
+              <span class="input-icon">🧫</span>
+            </div>
+            <small>Kidney waste product level</small>
+          </div>
+
+          <!-- HDL -->
+          <div class="form-group">
+            <label for="HDL">HDL <span class="unit">(mmol/L)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="HDL" name="HDL" step="0.1" min="0" max="10" placeholder="e.g. 1.2" required/>
+              <span class="input-icon">💊</span>
+            </div>
+            <small>Good cholesterol level</small>
+          </div>
+
+        </div><!-- /form-grid -->
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+          <button type="submit" class="btn btn-primary" id="predictBtn">
+            <span id="btnText">Predict Risk</span>
+            <span id="btnSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </form>
+    </div><!-- /form-card -->
+
+    <!-- RESULT CARD -->
+    <div class="card result-card hidden" id="resultCard">
+      <div class="result-header" id="resultHeader">
+        <span class="result-icon" id="resultIcon"></span>
+        <div>
+          <h2 id="resultLabel"></h2>
+          <p id="resultDescription"></p>
+        </div>
+      </div>
+
+      <div class="confidence-row">
+        <span class="confidence-label">Prediction Confidence</span>
+        <span class="confidence-value" id="confidenceValue"></span>
+      </div>
+      <div class="confidence-bar-bg">
+        <div class="confidence-bar-fill" id="confidenceBar"></div>
+      </div>
+
+      <div class="prob-grid" id="probGrid"></div>
+
+      <div class="disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> This tool is for educational purposes only and does not replace professional medical advice. Always consult a qualified healthcare provider.
+      </div>
+    </div>
+
+    <!-- ERROR CARD -->
+    <div class="card error-card hidden" id="errorCard">
+      <p>❌ <span id="errorMessage"></span></p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Diabetes Risk Predictor &nbsp;|&nbsp; ML Capstone Project &nbsp;|&nbsp; Powered by Random Forest (99.5% Accuracy)</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
